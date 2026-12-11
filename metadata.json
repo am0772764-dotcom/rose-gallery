@@ -1,0 +1,6 @@
+{
+  "name": "Rose Gallery Viewer",
+  "description": "Opens the live Rose Gallery website directly inside the preview workspace with quick section navigation and external tab launch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

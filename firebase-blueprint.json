@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "StoreSetting": {
+      "title": "StoreSetting",
+      "description": "Public storefront configuration including contact phone and delivery rules.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Brand display name."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "Primary store contact phone number."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "Store WhatsApp ordering number."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Store contact email address."
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Storefront announcement tagline."
+        },
+        "freeDeliveryThreshold": {
+          "type": "number",
+          "description": "Minimum PKR subtotal for complimentary delivery."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "storeName",
+        "phoneNumber",
+        "whatsappNumber",
+        "email",
+        "tagline",
+        "freeDeliveryThreshold",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A boutique item in the Rose Gallery catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Product display title."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in PKR."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Scrunchies", "Sleepwear", "Hair Accessories"],
+          "description": "Product collection category."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Short product description."
+        },
+        "imageKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-/\\.]+$",
+          "description": "Asset key or relative path for product photography."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is available to purchase."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "name",
+        "price",
+        "category",
+        "description",
+        "imageKey",
+        "inStock",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order submitted from checkout and persisted in Firestore.",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the customer."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of recipient."
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Verified account email of recipient."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "Customer contact phone number."
+        },
+        "customerCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Delivery city."
+        },
+        "customerAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Complete delivery address."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of purchased items (max 25)."
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Total units in order."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total order amount in PKR."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "WhatsApp Confirm"],
+          "description": "Payment confirmation method."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"],
+          "description": "Current fulfillment status."
+        },
+        "storeContactPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "description": "Store helpline phone attached to the order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of order creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last status change."
+        }
+      },
+      "required": [
+        "customerId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "customerCity",
+        "customerAddress",
+        "items",
+        "itemCount",
+        "totalAmount",
+        "paymentMethod",
+        "status",
+        "storeContactPhone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "User-scoped shopping cart synced across sessions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of cart items (max 25)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of cart update."
+        }
+      },
+      "required": ["userId", "items", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product review displayed publicly on the storefront.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Reviewer UID."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Public display name."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 400,
+          "description": "Review message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of review."
+        }
+      },
+      "required": ["authorId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer support message sent from the Contact Us form.",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Sender Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Sender name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s]+$",
+          "description": "Sender phone number."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 600,
+          "description": "Customer inquiry message."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "replied"],
+          "description": "Inquiry status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of inquiry."
+        }
+      },
+      "required": ["customerId", "name", "phone", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSetting" },
+      "description": "Storefront configuration documents such as public contact phone 03708758160."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Rose Gallery product catalog items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by customerId and admin access."
+    },
+    "/carts/{userId}": {
+      "schema": { "$ref": "#/entities/Cart" },
+      "description": "Per-user persisted shopping carts."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer storefront reviews."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer inquiries isolated to owner and admin."
+    }
+  }
+}
